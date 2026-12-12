@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mini OSRS RPG</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="game-box">
+    <div class="world-column-wrap">
+      <header class="hud-header">
+        <h1>Woodcutting Grove</h1>
+        <div id="action-status-display" class="status-pill">Status: Ready at Camp</div>
+        <div id="combat-skills-display" class="combat-bar"></div>
+      </header>
+
+      <section class="world-card" aria-label="Game World">
+        <canvas id="game-canvas" width="600" height="340"></canvas>
+      </section>
+    </div>
+
+    <div class="hud-grid">
+      <!-- SKILLS PANEL -->
+      <section id="skills-panel" class="hud-card panel-hidden" aria-label="Skills and XP">
+        <h2>Skills &amp; XP</h2>
+        <p id="level-display">Level: 1</p>
+        <p id="xp-display">XP: 0</p>
+        <p id="trees-chopped-display">Trees Chopped</p>
+        <p id="mined-rocks-display">Rocks Mined</p>
+        <p id="logs-sold">Logs Sold: 0</p>
+        <p id="ore-sold">Ore Sold: 0</p>
+        <p id="items-sold-display">Items Sold: 0</p>
+        <p id="bread-eaten-display">Bread Eaten: 0</p>
+        <p id="ranged-xp-display">Ranged XP: 0</p>
+
+        <div class="xp-block">
+          <div id="attack-xp-bar-label">Attack Lv. 1 — 0 / 50 XP</div>
+          <div class="xp-track">
+            <div id="attack-xp-bar-fill" class="xp-bar-fill"></div>
+          </div>
+        </div>
+
+        <div class="xp-block">
+          <div id="ranged-xp-bar-label">Ranged Lv. 1 — 0 / 50 XP</div>
+          <div class="xp-track">
+            <div id="ranged-xp-bar-fill" class="xp-bar-fill"></div>
+          </div>
+        </div>
+
+        <div class="xp-block">
+          <div id="magic-xp-bar-label">Magic lv. 1 - 0 / 50 XP</div>
+          <div class="xp-track">
+            <div id="magic-xp-bar-fill" class="xp-bar-fill"></div>
+          </div>
+        </div>
+
+        <div class="xp-block">
+          <div id="xp-bar-label">XP: 0 / 100</div>
+          <div class="xp-track">
+            <div id="xp-bar-fill"></div>
+          </div>
+        </div>
+
+        <div class="xp-block">
+          <div id="mining-xp-bar-label">Mining Lv. 1 — 0 / 50 XP</div>
+          <div class="xp-track">
+            <div id="mining-xp-bar-fill" class="xp-bar-fill"></div>
+          </div>
+        </div>
+
+        <div class="xp-block">
+          <div id="fishing-xp-bar-label">Fishing Lv. 1 - 0 / 50 XP</div>
+          <div class="xp-track">
+            <div id="fishing-xp-bar-fill" class="xp-bar-fill"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PACK PANEL -->
+      <section id="pack-panel" class="hud-card panel-hidden" aria-label="Inventory and Actions">
+        <h2>Pack &amp; Stall</h2>
+        <p id="logs-display">Logs: 0</p>
+        <p id="gp-display">GP: 0</p>
+        <p id="axe-display">Axe: Bronze Axe</p>
+        <p id="pickaxe-display">Pickaxe: Bronze Pickaxe</p>
+        <p id="sword-display">Sword: Bronze Sword</p>
+        <p id="bow-display">Bow: Short Bow</p>
+        <p id="staff-display">Staff: Unarmed</p>
+        <p id="combat-style-display">Style: Sword</p>
+
+        <div class="action-buttons">
+          <button id="sell-logs-btn" type="button">Sell Logs (5 GP each)</button>
+          <button id="equip-axe-btn" type="button">Equip Axe</button>
+          <button id="equip-pickaxe-btn" type="button">Equip Pickaxe</button>
+          <button id="buy-axe-btn" type="button">Buy Iron Axe (25 GP)</button>
+          <button id="buy-pickaxe-btn" type="button">Buy Iron Pickaxe (30 GP)</button>
+          <button id="buyFoodBtn" type="button">Buy Bread (5 GP)</button>
+          <button id="eatFoodBtn" type="button">Eat Bread (0)</button>
+          <button id="buy-sword-btn" type="button">Buy Sword</button>
+          <button id="equip-sword-btn" type="button">Equip Sword</button>
+          <button id="buy-bow-btn" type="button">Buy Bow</button>
+          <button id="equip-bow-btn" type="button">Equip Bow</button>
+          <button id="buy-staff-btn" type="button">Buy Staff</button>
+          <button id="equip-staff-btn" type="button">Equip Staff</button>
+        </div>
+
+        <div class="footer-actions">
+          <button id="reset-game-btn" type="button">Reset Save</button>
+        </div>
+
+        <div id="inventory-panel">
+          <h3>Inventory</h3>
+          <ul id="inventory-list"></ul>
+        </div>
+      </section>
+    </div>
+
+    <!-- PANEL TOGGLE BUTTONS (outside the panels) -->
+    <div class="panel-toggles">
+      <button id="toggle-skills-btn" type="button">Skills</button>
+      <button id="toggle-pack-btn" type="button">Pack</button>
+    </div>
+  </main>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
