@@ -2,6 +2,7 @@ import { addItemToInventory } from "./player.js";
 import { saveState } from "./save.js";
 import { updateGameUI, spawnFloatingText } from "./ui.js";
 import { state } from "./state.js";
+import { getCurrentFishingTool } from "./equipment.js";
 
 const activeFishingSpots = new Set();
 
@@ -14,7 +15,6 @@ export function stopFishing(spot) {
   }
 
   spot.isFishing = false;
-  spot.fishProgress = 0;
   spot.catchesRemaining = 0;
   activeFishingSpots.delete(spot);
 }
@@ -29,6 +29,7 @@ export function startFishing(spot) {
   if (!spot || spot.isFishing) return; // already fishing, do nothing
 
   stopAllFishing();
+  const tool = getCurrentFishingTool();
 
   spot.catchesRemaining = Math.floor(Math.random() * 3) + 3; // 3, 4, or 5 catches
   spot.isFishing = true;
@@ -37,7 +38,7 @@ export function startFishing(spot) {
   spawnFloatingText("Fishing...", "🟦#38bdf8", spot.x, spot.y - 28);
 
   spot.fishIntervalId = setInterval(() => {
-    spot.fishProgress += 2; // fill the bar a bit
+    spot.fishProgress += 2 / tool.speedMultiplier; // fill the bar a bit 
 
     if (spot.fishProgress >= 100) {
       const xpGain = 15;

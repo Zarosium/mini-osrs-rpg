@@ -4,7 +4,7 @@ import { ITEM_PRICES } from "./items.js";
 export const player = {
   hp: 30,
   maxHp: 30,
-  attackRange: 52,
+  attackRange: 80,
   facing: 1,   // 1 = facing right, -1 = facing left
   attackSpeedMs: 1100,
   attackCooldown: 0,

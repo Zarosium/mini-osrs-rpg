@@ -1,5 +1,5 @@
 import { STORAGE_KEY, LOG_SELL_PRICE, defaultState, state } from "./state.js";
-import { PICKAXES, AXES } from "./equipment.js";
+import { PICKAXES, AXES, FISHING_TOOLS } from "./equipment.js";
 import { WORLD_WIDTH, WORLD_HEIGHT } from "./world.js";
 import { player } from "./player.js";
 import { SWORDS } from "./equipment.js";
@@ -43,6 +43,11 @@ export function loadState() {
         ? Math.max(-1, Math.min(BOWS.length - 1, parsed.bowTier))
         : -1;
 
+    const savedFishingToolTier =
+      typeof parsed.fishingToolTier === "number"
+        ? Math.max(0, Math.min(FISHING_TOOLS.length - 1, parsed.fishingToolTier))
+        : 0;
+
     const savedStaffTier =
     typeof parsed.staffTier === "number"
     ? Math.max(-1, Math.min(STAFFS.length - 1, parsed.staffTier))
@@ -63,7 +68,10 @@ export function loadState() {
       typeof parsed.attackXp === "number"
         ? Math.max(0, Number(parsed.attackXp) || 0)
         : legacyCombatXp;
-    player.hpXp = Math.max(0, Number(parsed.hpXp) || 0);
+       player.hpXp = Math.max(0, Number(parsed.hpXp) || 0);
+       if (typeof parsed.hp === "number") {
+       player.hp = Math.max(1, parsed.hp);
+    }
     player.rangedXp = Math.max(0, Number(parsed.rangedXp) || 0);
     player.magicXp = Math.max(0, Number(parsed.magicXp) || 0);
 
@@ -110,6 +118,7 @@ export function loadState() {
       swordTier: savedSwordTier,
       bowTier: savedBowTier,
       staffTier: savedStaffTier,
+      fishingToolTier: savedFishingToolTier,
       combatStyle: parsed.combatStyle === "bow" ? "bow" : parsed.combatStyle === "magic" ? "magic" : "sword",
       equippedTool: ["axe", "pickaxe", "sword", "bow", "staff"].includes(parsed.equippedTool) ? parsed.equippedTool : "axe",
       isChopping: false,
@@ -140,12 +149,14 @@ export function saveState() {
       pickaxeTier: state.pickaxeTier,
       swordTier: state.swordTier,
       bowTier: state.bowTier,
+      fishingToolTier: state.fishingToolTier,
       combatStyle: state.combatStyle,
       staffTier: state.staffTier,
       equippedTool: player.equippedTool,
       food: state.food,
       attackXp: player.attackXp,
       hpXp: player.hpXp,
+      hp: player.hp,
       rangedXp: player.rangedXp,
       magicXp: player.magicXp,
       itemsSold: state.itemsSold,

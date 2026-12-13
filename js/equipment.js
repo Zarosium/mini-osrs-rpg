@@ -10,6 +10,7 @@ export const AXES = [
     xpBonus: 0,           // normal tree XP
     respawnMultiplier: 1, // normal respawn time
     color: "#b45309",
+    image: "images/bronze_axe.png",
   },
   {
     id: "iron",
@@ -19,6 +20,7 @@ export const AXES = [
     xpBonus: 10,          // +10 XP per log
     respawnMultiplier: 0.5, // twice as fast respawn
     color: "#e2e8f0",
+    image: "images/iron_axe.png",
   },
   {
     id: "mithril",
@@ -28,6 +30,7 @@ export const AXES = [
     xpBonus: 25,          // +25 XP per log
     respawnMultiplier: 0.35,
     color: "#166f96",
+    image: "images/mithril_axe.png",
   },
   {
     id: "adamant",
@@ -37,6 +40,7 @@ export const AXES = [
     xpBonus: 35,
     respawnMultiplier: 0.50,
     color: "#34d399",
+    image: "images/adamant_axe.png",
   },
 ];
 
@@ -58,6 +62,7 @@ export const PICKAXES = [
     xpBonus: 0,           // normal rock XP
     respawnMultiplier: 1, // normal respawn time
     color: "#b45309",
+    image: "images/bronze_pickaxe.png",
   },
   {
     id: "iron_pick",
@@ -67,6 +72,7 @@ export const PICKAXES = [
     xpBonus: 10,          // +10 XP per ore
     respawnMultiplier: 0.5, // twice as fast respawn
     color: "#e2e8f0",
+    image: "images/iron_pickaxe.png",
   },
   {
     id: "mithril_pick",
@@ -76,6 +82,7 @@ export const PICKAXES = [
     xpBonus: 25,          // +25 XP per ore
     respawnMultiplier: 0.35,
     color: "#2040f5",
+    image: "images/mithril_pickaxe.png",
   },
   {
     id: "adamant_pick",
@@ -85,6 +92,7 @@ export const PICKAXES = [
     xpBonus: 35,
     respawnMultiplier: 0.35,
     color: "#34d399",
+    image: "images/adamant_pickaxe.png",
   },
 ];
 
@@ -96,6 +104,34 @@ export function getNextPickaxe() {
   return PICKAXES[state.pickaxeTier + 1] || null;
 }
 
+//Fishing
+export const FISHING_TOOLS = [
+  {
+    id: "small_net",
+    name: "Small Net",
+    cost: 0,
+    speedMultiplier: 2,
+    xpBonus: 0,
+    color: "#d4d4d8",
+  },
+  {
+    id: "fishing_rod",
+    name: "Fishing Rod",
+    cost: 100,
+    speedMultiplier: 1.1,
+    xpBonus: 5,
+    color: "#a16207",
+  },
+];
+
+export function getCurrentFishingTool() {
+  return FISHING_TOOLS[state.fishingToolTier] || FISHING_TOOLS[0];
+}
+
+export function getNextFishingTool() {
+  return FISHING_TOOLS[state.fishingToolTier + 1] || null;
+}
+
 //swords
 export const SWORDS = [
   {
@@ -104,7 +140,9 @@ export const SWORDS = [
     cost: 20,
     damageBonus: 0,
     attackspeed: 2.0,
+    reqLevel: 1,
     color: "#b45309",
+    image: "images/bronze_sword.png",
   },
   {
     id: "iron_sword",
@@ -112,7 +150,9 @@ export const SWORDS = [
     cost: 40,
     damageBonus: 5,
     attackspeed: 2.0,
+    reqLevel: 5,
     color: "#e2e8f0",
+    image: "images/iron_sword.png",
   },
   {
     id: "mithril_sword",
@@ -120,7 +160,9 @@ export const SWORDS = [
     cost: 100,
     damageBonus: 12,
     attackspeed: 2.0,
+    reqLevel: 10,
     color: "#166f96",
+    image: "images/mithril_sword.png",
   },
   { 
     id: "adamant_sword",
@@ -128,7 +170,9 @@ export const SWORDS = [
     cost: 200,
     damageBonus: 18,
     attackspeed: 2.0,
-    color: "rgba(30, 155, 61, 0.59)"
+    reqLevel: 15,
+    color: "rgba(30, 155, 61, 0.59)",
+    image: "images/adamant_sword.png",
   }, 
   {
     id: "quick_sword",
@@ -136,7 +180,9 @@ export const SWORDS = [
     cost: 400,
     damageBonus: 12,
     attackspeed: 0.5,
-    color: "rgb(240, 29, 29)"
+    reqLevel: 20,
+    color: "rgb(240, 29, 29)",
+    image: "images/quick_sword.png",
   }
 ];
 
@@ -165,6 +211,8 @@ export const BOWS = [
     cost: 20,
     damageBonus: 3,
     attackspeed: 3.0,
+    reqLevel: 1,
+    image: "images/short_bow.png",
     color: "rgb(143, 104, 47)",
   },
   {
@@ -173,6 +221,8 @@ export const BOWS = [
     cost: 50,
     damageBonus: 10,
     attackspeed: 2.0,
+    reqLevel: 5,
+    image: "images/long_bow.png",
     color: "rgb(143, 104, 47)"
   },
   {
@@ -181,6 +231,8 @@ export const BOWS = [
     cost: 100,
     damageBonus: 20,
     attackspeed: 2.0,
+    reqLevel: 10,
+    image: "images/redwood_short_bow.png",
     color: "rgb(110, 20, 40)"
   },
   {
@@ -189,6 +241,8 @@ export const BOWS = [
     cost: 200,
     damageBonus: 15,
     attackspeed: 0.5,
+    reqLevel: 20,
+    image: "images/quick_bow.png",
     color: "rgb(240, 236, 25)"
   }
 ];
@@ -218,8 +272,10 @@ export const STAFFS = [
     cost: 25,
     damageBonus: 3,
     attackspeed: 3.0,
+    reqLevel: 1,
     color: "#cbd5e1",
     projectileColor: "#e2e8f0",
+    image: "images/staff.png",
   },
   {
     id: "water_staff",
@@ -227,8 +283,10 @@ export const STAFFS = [
     cost: 50,
     damageBonus: 7,
     attackspeed: 3.0,
+    reqLevel: 5,
     color: "#38bdf8",
     projectileColor: "#3b82f6",
+    image: "images/water_staff.png",
   },
   {
     id: "fire_staff",
@@ -236,8 +294,10 @@ export const STAFFS = [
     cost: 75,
     damageBonus: 12,
     attackspeed: 3.0,
+    reqLevel: 10,
     color: "#ef4444",
     projectileColor: "#ef4444",
+    image: "images/fire_staff.png",
   },
   {
     id: "earth_staff",
@@ -245,8 +305,10 @@ export const STAFFS = [
     cost: 100,
     damageBonus: 18,
     attackspeed: 3.0,
+    reqLevel: 15,
     color: "#22c55e",
     projectileColor: "#22c55e",
+    image: "images/earth_staff.png",
   },
   {
     id: "elder_staff",
@@ -254,8 +316,10 @@ export const STAFFS = [
     cost: 200,
     damageBonus: 14,
     attackspeed: 0.5,
+    reqLevel: 20,
     color: "rgb(0, 0, 0)",
     projectileColor: "rgb(0, 0, 0)",
+    image: "images/elder_staff.png",
   }
 ];
 

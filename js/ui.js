@@ -10,6 +10,7 @@ import {
   getHpLevel,
   getLevelFromXp,
   getCurrentActionStatus,
+  getMagicLevel,
 } from "./xp.js";
 import {
   getCurrentAxe,
@@ -266,51 +267,44 @@ export function updateGameUI() {
   ///buy btns
 
   if (buySwordBtn) {
-    if (!nextSword) {
-      buySwordBtn.disabled = true;
-      buySwordBtn.textContent = `${currentSword.name} (Max Tier)`;
-    } else if (state.gp < nextSword.cost) {
-      buySwordBtn.disabled = true;
-      buySwordBtn.textContent = `Buy ${nextSword.name} (${nextSword.cost} GP)`;
-    } else {
-      buySwordBtn.disabled = false;
-      buySwordBtn.textContent = `Buy ${nextSword.name} (${nextSword.cost} GP)`;
-    }
+  if (!nextSword) {
+    buySwordBtn.disabled = true;
+    buySwordBtn.textContent = `${currentSword.name} (Max Tier)`;
+  } else {
+    const levelTooLow = getAttackLevel() < nextSword.reqLevel;
+    buySwordBtn.disabled = state.gp < nextSword.cost || levelTooLow;
+    buySwordBtn.textContent = `Buy ${nextSword.name} (${nextSword.cost} GP, Atk Lv. ${nextSword.reqLevel})`;
   }
-
+}
   if (buyBowBtn) {
     if (!nextBow) {
       buyBowBtn.disabled = true;
       buyBowBtn.textContent = `${currentBow.name} (Max Tier)`;
-    } else if (state.gp < nextBow.cost) {
-      buyBowBtn.disabled = true;
-      buyBowBtn.textContent = `Buy ${nextBow.name} (${nextBow.cost} GP)`;
     } else {
-      buyBowBtn.disabled = false;
-      buyBowBtn.textContent = `Buy ${nextBow.name} (${nextBow.cost} GP)`;
-    }
+    const levelTooLow = getRangedLevel() < nextBow.reqLevel;
+    buyBowBtn.disabled = state.gp < nextBow.cost || levelTooLow;
+    buyBowBtn.textContent = `Buy ${nextBow.name} (${nextBow.cost} GP, Range Lv. ${nextBow.reqLevel})`;
   }
+}
 
  if (buyStaffBtn) {
   if (!nextStaff) {
     buyStaffBtn.disabled = true;
     buyStaffBtn.textContent = `${currentStaff.name} (Max Tier)`;
   } else {
-    const labelName = state.staffTier < 0 ? "Staff" : nextStaff.name;
-    const costText = typeof nextStaff.cost === "number" ? ` (${nextStaff.cost} GP)` : "";
-    buyStaffBtn.disabled = typeof nextStaff.cost !== "number" || state.gp < nextStaff.cost;
-    buyStaffBtn.textContent = `Buy ${labelName}${costText}`;
+    const levelTooLow = getMagicLevel() < nextStaff.reqLevel;
+    buyStaffBtn.disabled = state.gp < nextStaff.cost || levelTooLow;
+    buyStaffBtn.textContent = `Buy ${nextStaff.name} (${nextStaff.cost} GP, Magic Lv. ${nextStaff.reqLevel})`;
   }
 }
-
 
   if (combatStyleDisplay) {
   const styleLabel =
     state.combatStyle === "bow"
-      ? "Bow"
+      ? "Ranged"
       : state.combatStyle === "magic"
       ? "Magic"
-      : "Sword";
+      : "Melee";
   combatStyleDisplay.textContent = `Style: ${styleLabel}`;
 }
 

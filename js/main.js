@@ -41,6 +41,9 @@ import {
   getWoodcuttingLevel,
   getMiningLevel,
   syncPlayerMaxHp,
+  getAttackLevel,
+  getRangedLevel,
+  getMagicLevel,
 } from "./xp.js";
 import { getNextAxe, getNextPickaxe, getNextSword, getNextBow, getNextStaff, } from "./equipment.js";
 import { isNearShopStall } from "./shop.js";
@@ -196,6 +199,10 @@ if (buySwordBtn) {
   buySwordBtn.addEventListener("click", () => {
     const nextSword = getNextSword();
     if (!nextSword || state.gp < nextSword.cost) return;
+    if(getAttackLevel() < nextSword.reqLevel) {
+      spawnFloatingText(`Requires Attack Lv. ${nextSword.reqLevel}`, "#f87171", player.x, player.y, -26);
+      return;
+    }
 
     state.gp -= nextSword.cost;
     state.swordTier += 1;
@@ -209,6 +216,11 @@ if (buyBowBtn) {
   buyBowBtn.addEventListener("click", () => {
     const nextBow = getNextBow();
     if (!nextBow || state.gp < nextBow.cost) return;
+    if (getRangedLevel() < nextBow.reqLevel) {
+      spawnFloatingText(`Requires Range Lv. ${nextBow.reqLevel}`, "#f87171", player.x, player.y, -26);
+      return;
+    }
+
 
     state.gp -= nextBow.cost;
     state.bowTier += 1;
@@ -222,6 +234,10 @@ if (buyStaffBtn) {
   buyStaffBtn.addEventListener("click", () => {
     const nextStaff = getNextStaff();
     if (!nextStaff || state.gp < nextStaff.cost) return;
+    if (getMagicLevel() < nextStaff.reqLevel) {
+      spawnFloatingText(`Requires Magic Lv. ${nextStaff.reqLevel}`, "#f87171", player.x, player.y, -26);
+      return;
+    }
 
     state.gp -= nextStaff.cost;
     state.staffTier += 1;

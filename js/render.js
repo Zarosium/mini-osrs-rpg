@@ -20,6 +20,17 @@ import { projectiles } from "./combat.js";
 const ctx = canvas ? canvas.getContext("2d") : null;
 const playerImg = new Image();
 playerImg.src = "images/player.png";
+const imageCache = {};
+
+function getImage(src) {
+  if (!src) return null;
+  if (!imageCache[src]) {
+    const img = new Image();
+    img.src = src;
+    imageCache[src] = img;
+  }
+  return imageCache[src];
+}
 
 function drawDirtPaths() {
   if (!ctx) return;
@@ -419,47 +430,91 @@ export function drawWorld() {
 
   ctx.imageSmoothingEnabled = false;
    ctx.save();
-ctx.translate(player.x, player.y);
-ctx.scale(player.facing, 1);
-ctx.drawImage(playerImg, - 16, - 16, 48, 48);
-ctx.restore();
+  ctx.translate(player.x, player.y);
+  ctx.scale(player.facing, 1);
+  ctx.drawImage(playerImg, - 16, - 16, 48, 48);
+  ctx.restore();
 
   // Tools equip
  if (player.equippedTool === "pickaxe") {
-  ctx.fillStyle = getCurrentPickaxe().color;
-  ctx.fillRect(player.x + 12, player.y - 3, 7, 5);
+  const pickaxe = getCurrentPickaxe();
+  const img = getImage(pickaxe.image);
+
+  if (img && img.complete && img.naturalWidth > 0) {
+    ctx.save();
+    ctx.translate(player.x, player.y);
+    ctx.scale(player.facing, 1);
+    ctx.drawImage(img, 18, -12, 24, 24);
+    ctx.restore();
+  } else {
+    ctx.fillStyle = pickaxe.color;
+    ctx.fillRect(player.x + 12, player.y - 3, 7, 5);
+  }
+
 
 } else if (player.equippedTool === "sword") {
   const sword = getCurrentSword();
-  if (sword.color) {
+  const img = getImage(sword.image);
+
+  if (img && img.complete && img.naturalWidth > 0) {
+    ctx.save();
+    ctx.translate(player.x, player.y);
+    ctx.scale(player.facing, 1);
+    ctx.drawImage(img, 18, -12, 24, 24);
+    ctx.restore();
+  } else if (sword.color) {
     ctx.fillStyle = sword.color;
     ctx.fillRect(player.x + 12, player.y - 4, 11, 4);
   }
+
+
 } else if (player.equippedTool === "bow") {
   const bow = getCurrentBow();
-  if (bow.color) {
+  const img = getImage(bow.image);
+
+
+  if (img && img.complete && img.naturalWidth > 0) {
+    ctx.save();
+    ctx.translate(player.x, player.y);
+    ctx.scale(player.facing, 1);
+    ctx.drawImage(img, 10, -5, 24, 24);
+    ctx.restore();
+  } else if (bow.color) {
     ctx.fillStyle = bow.color;
     ctx.fillRect(player.x + 12, player.y - 4, 11, 4);
-  }  
+  }
+
+
 } else if (player.equippedTool === "axe") {
-  ctx.fillStyle = getCurrentAxe().color;
-  ctx.fillRect(player.x + 12, player.y - 3, 7, 5);
+  const axe = getCurrentAxe();
+  const img = getImage(axe.image);
+
+  if (img && img.complete && img.naturalWidth > 0) {
+    ctx.save();
+    ctx.translate(player.x, player.y);
+    ctx.scale(player.facing, 1);
+    ctx.drawImage(img, 14, -12, 24, 24);
+    ctx.restore();
+  } else {
+    ctx.fillStyle = axe.color;
+    ctx.fillRect(player.x + 12, player.y - 3, 7, 5);
+  }
+
+
 } else if (player.equippedTool === "staff") {
   const staff = getCurrentStaff();
-  if (staff.color) {
-    // Wooden staff shaft
-    ctx.strokeStyle = "#854d0e";
-    ctx.lineWidth = 3;
-    ctx.beginPath();
-    ctx.moveTo(player.x + 11, player.y + 8);
-    ctx.lineTo(player.x + 17, player.y - 12);
-    ctx.stroke();
+  const img = getImage(staff.image);
 
-    // Staff orb / crystal tip
+
+  if (img && img.complete && img.naturalWidth > 0) {
+    ctx.save();
+    ctx.translate(player.x, player.y);
+    ctx.scale(player.facing, 1);
+    ctx.drawImage(img, 10, -14, 24, 24);
+    ctx.restore();
+  } else if (staff.color) {
     ctx.fillStyle = staff.color;
-    ctx.beginPath();
-    ctx.arc(player.x + 17, player.y - 14, 4.5, 0, Math.PI * 2);
-    ctx.fill();
+    ctx.fillRect(player.x + 12, player.y - 4, 11, 4);
   }
 }
 
