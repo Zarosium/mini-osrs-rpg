@@ -279,19 +279,19 @@ export function updateCombat(dt) {
       player.combatXp += styleXpGain;
       if (isRanged) {
         player.rangedXp += styleXpGain;
-        spawnFloatingText(`+${styleXpGain} Rng XP`, "#c084fc", target.x, target.y - 42);
+        spawnFloatingText(`+${styleXpGain} Rng XP`, "#c084fc", player.x, player.y - 50);
       } else if (isMagic) {
         player.magicXp += styleXpGain;
-        spawnFloatingText(`+${styleXpGain} Mag XP`, "#c084fc", target.x, target.y - 42);
+        spawnFloatingText(`+${styleXpGain} Mag XP`, "#c084fc", player.x, player.y - 50);
       } else {
         player.attackXp += styleXpGain;
-        spawnFloatingText(`+${styleXpGain} Atk XP`, "#c084fc", target.x, target.y - 42);
+        spawnFloatingText(`+${styleXpGain} Atk XP`, "#c084fc", player.x, player.y - 50);
       }
 
       player.hpXp += hpXpGain;
       state.gp += target.gpReward;
       addItemToInventory("goblin_bones", 1);
-      spawnFloatingText("+1 Goblin Bones", "#e2e8f0", target.x, target.y - 56);
+      spawnFloatingText("+1 Goblin Bones", "#e2e8f0", player.x, player.y - 66);
 
       const newAttackLevel = getAttackLevel();
       const newHpLevel = getHpLevel();
@@ -300,8 +300,8 @@ export function updateCombat(dt) {
         syncPlayerMaxHp(true);
       }
 
-      spawnFloatingText(`+${hpXpGain} HP XP`, "#4ade80", target.x, target.y - 26);
-      spawnFloatingText(`+${target.gpReward} GP`, "#facc15", target.x, target.y - 10);
+      spawnFloatingText(`+${hpXpGain} HP XP`, "#4ade80", player.x, player.y - 82);
+      spawnFloatingText(`+${target.gpReward} GP`, "#facc15", player.x, player.y - 98);
 
       if (!isRanged && newAttackLevel > oldAttackLevel) {
         spawnFloatingText(`Attack Level ${newAttackLevel}!`, "#fde047", player.x, player.y - 38);
