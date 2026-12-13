@@ -198,7 +198,7 @@ export const enemies = [
     maxHit: 3,
     attackSpeedMs: 3000,
     attackCooldown: 0,
-    xpReward: 15000,
+    xpReward: 100,
     gpReward: 50,
     respawnMs: 4000,
     isDead: false,
