@@ -135,7 +135,7 @@ export const SWORDS = [
     name: "Quick_Sword",
     cost: 400,
     damageBonus: 12,
-    attackspeed: 1.0,
+    attackspeed: 0.5,
     color: "rgb(240, 29, 29)"
   }
 ];
@@ -253,7 +253,7 @@ export const STAFFS = [
     name: "Elder_staff",
     cost: 200,
     damageBonus: 14,
-    attackspeed: 2.0,
+    attackspeed: 0.5,
     color: "rgb(0, 0, 0)",
     projectileColor: "rgb(0, 0, 0)",
   }

@@ -18,13 +18,15 @@ import { getCurrentAxe, getCurrentPickaxe, getCurrentSword, getCurrentBow, getCu
 import { projectiles } from "./combat.js";
 
 const ctx = canvas ? canvas.getContext("2d") : null;
+const playerImg = new Image();
+playerImg.src = "images/player.png";
 
 function drawDirtPaths() {
   if (!ctx) return;
 
   const branches = [
     [
-      { x: 150, y: 170 },
+      { x: 150, y: 180 },
       { x: 520, y: 380 },
       { x: 700, y: 260 },
       { x: 840, y: 200 },
@@ -33,6 +35,8 @@ function drawDirtPaths() {
       { x: 520, y: 380 },
       { x: 700, y: 510 },
       { x: 850, y: 600 },
+      { x: 400, y: 650 },
+      { x: 500, y: 1100},
     ],
   ];
 
@@ -138,6 +142,8 @@ export function drawWorld() {
       ctx.beginPath();
       ctx.arc(prop.x, prop.y - 1, 3.5, 0, Math.PI * 2);
       ctx.fill();
+
+
     } else if (prop.type === "fence") {
       ctx.strokeStyle = "#78350f";
       ctx.lineWidth = 3;
@@ -145,6 +151,7 @@ export function drawWorld() {
       ctx.moveTo(prop.x, prop.y);
       ctx.lineTo(prop.x + prop.length, prop.y);
       ctx.stroke();
+      
 
       ctx.fillStyle = "#92400e";
       for (let fx = prop.x; fx <= prop.x + prop.length; fx += 30) {
@@ -329,7 +336,7 @@ export function drawWorld() {
   for (const enemy of enemies) {
     if (enemy.isDead) continue;
 
-    ctx.fillStyle = "#4d7c0f";
+    ctx.fillStyle = enemy.color || "#4d7c0f";
     ctx.beginPath();
     ctx.arc(enemy.x, enemy.y, enemy.radius, 0, Math.PI * 2);
     ctx.fill();
@@ -410,14 +417,12 @@ export function drawWorld() {
   ctx.textAlign = "center";
   ctx.fillText("SHOP", shopStall.x, shopStall.y - 12);
 
-  ctx.fillStyle = "#38bdf8";
-  ctx.beginPath();
-  ctx.arc(player.x, player.y, 14, 0, Math.PI * 2);
-  ctx.fill();
-
-  ctx.strokeStyle = "#0f172a";
-  ctx.lineWidth = 2;
-  ctx.stroke();
+  ctx.imageSmoothingEnabled = false;
+   ctx.save();
+ctx.translate(player.x, player.y);
+ctx.scale(player.facing, 1);
+ctx.drawImage(playerImg, - 16, - 16, 48, 48);
+ctx.restore();
 
   // Tools equip
  if (player.equippedTool === "pickaxe") {
@@ -472,11 +477,6 @@ export function drawWorld() {
     ctx.fillStyle = "#22c55e";
     ctx.fillRect(pBarX, pBarY, pBarW * pRatio, pBarH);
   }
-
-  ctx.fillStyle = "#38bdf8";
-  ctx.beginPath();
-  ctx.arc(player.x, player.y, 14, 0, Math.PI * 2);
-  ctx.fill();
 
   // Floating XP / GP drops
   ctx.font = "bold 13px sans-serif";

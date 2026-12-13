@@ -365,7 +365,7 @@ canvas.addEventListener("click", (event) => {
  } else if (clickedEnemy) {
     const useBow = state.combatStyle === "bow" && state.bowTier >= 0;
     const useMagic = state.combatStyle === "magic" && state.staffTier >= 0;
-    const effectiveRange = useBow || useMagic ? 130 : player.attackRange;
+    const effectiveRange = useBow || useMagic ? 200 : player.attackRange;
     const angle = Math.atan2(player.y - clickedEnemy.y, player.x - clickedEnemy.x);
     player.targetX = clickedEnemy.x + Math.cos(angle) * (effectiveRange - 6);
     player.targetY = clickedEnemy.y + Math.sin(angle) * (effectiveRange - 6);

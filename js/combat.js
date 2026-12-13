@@ -49,6 +49,8 @@ export function updatePlayer(dt) {
   const dy = player.targetY - player.y;
   const distance = Math.hypot(dx, dy);
   const step = player.speed * dt;
+  if (dx < 0) player.facing = -1;
+else if (dx > 0) player.facing = 1;
 
   if (distance <= step) {
     player.x = player.targetX;
@@ -164,7 +166,7 @@ export function updateCombat(dt) {
       continue;
     }
 
-    const attackReach = (enemy.radius || 18) + (player.attackRange || 28);
+    const attackReach = (enemy.radius || 28) + (player.attackRange || 48);
     if (distToPlayer > attackReach) {
       const chaseAngle = Math.atan2(player.y - enemy.y, player.x - enemy.x);
       const chaseStep = Math.min(distToPlayer - attackReach + 2, enemy.moveSpeed * dt);
@@ -202,7 +204,7 @@ export function updateCombat(dt) {
 
   const isRanged = player.equippedTool === "bow" && state.bowTier >= 0;
   const isMagic = player.equippedTool === "staff" && state.staffTier >= 0;
-  const effectiveRange = isRanged || isMagic ? 130 : player.attackRange;
+  const effectiveRange = isRanged || isMagic ? 200 : player.attackRange;
   const currentStaff = getCurrentStaff();
   const dist = Math.hypot(target.x - player.x, target.y - player.y);
 
