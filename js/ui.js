@@ -115,7 +115,7 @@ export function updateGameUI() {
 
   renderInventory();
 
-  levelDisplay.textContent = `WC Lv. ${wcLevel} | Mine Lv. ${miningLevel} | Fishing lv. $${fishingLevel}`;
+  levelDisplay.textContent = `WC Lv. ${wcLevel} | Mine Lv. ${miningLevel} | Fishing lv. ${fishingLevel}`;
   xpDisplay.textContent = `WC XP: ${state.woodcuttingXp} | Mine XP: ${state.miningXp} | Fishing XP: ${state.fishingXp}`;
   logsDisplay.textContent = `Logs: ${state.logs} | Ore: ${state.ore}`;
   gpDisplay.textContent = `GP: ${state.gp}`;
