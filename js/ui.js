@@ -1,5 +1,5 @@
 import { state, floatingTexts } from "./state.js";
-import { player } from "./player.js";
+import { player, getInventoryValue } from "./player.js";
 import {
   getWoodcuttingLevel,
   getMiningLevel,
@@ -229,11 +229,10 @@ export function updateGameUI() {
     magicXpBarLabel.textContent = `Magic Lv. ${magicLevel} — ${magicXpIntoLevel} / ${magicXpNeededForLevel} XP`;
   }
 
-  // Sell logic
-  const totalItems = state.logs + state.ore;
-  const totalPayout = state.pendingLogValue + state.pendingOreValue;
+  //Sell logic
+  const totalPayout = state.pendingLogValue + state.pendingOreValue + getInventoryValue();
 
-  if (totalItems === 0) {
+  if (totalPayout === 0) {
     sellLogsBtn.disabled = true;
     sellLogsBtn.textContent = "Nothing to Sell";
   } else {

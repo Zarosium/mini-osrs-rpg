@@ -18,7 +18,7 @@ import {
   equipStaffBtn,
 } from "./ui.js";
 import { drawWorld } from "./render.js";
-import { player } from "./player.js";
+import { player, getInventoryValue, sellInventoryItems } from "./player.js";
 import {
   state,
   defaultState,
@@ -114,14 +114,15 @@ resetGameBtn.addEventListener("click", () => {
 });
 
 sellLogsBtn.addEventListener("click", () => {
-  if (state.logs === 0 && state.ore === 0) return;
+  const inventoryValue = getInventoryValue();
+  if (state.logs === 0 && state.ore === 0 && inventoryValue === 0) return;
 
   if (!isNearShopStall()) {
     spawnFloatingText("Walk closer to the SHOP!", "#f87171", player.x, player.y - 26);
     return;
   }
 
-  const payout = state.pendingLogValue + state.pendingOreValue;
+  const payout = state.pendingLogValue + state.pendingOreValue + inventoryValue;
   state.itemsSold += state.logs + state.ore;
   state.logsSold += state.logs;
   state.oreSold += state.ore;
@@ -130,11 +131,11 @@ sellLogsBtn.addEventListener("click", () => {
   state.pendingLogValue = 0;
   state.ore = 0;
   state.pendingOreValue = 0;
+  sellInventoryItems();
   spawnFloatingText(`+${payout} GP`, "#facc15");
   saveState();
   updateGameUI();
 });
-
 buyAxeBtn.addEventListener("click", () => {
   const nextAxe = getNextAxe();
   if (!nextAxe || state.gp < nextAxe.cost) return;

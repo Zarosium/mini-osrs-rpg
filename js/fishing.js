@@ -42,7 +42,7 @@ export function startFishing(spot) {
     if (spot.fishProgress >= 100) {
       const xpGain = 15;
       state.fishingXp += xpGain;
-      addItemToInventory("Raw Shrimp", 1);
+      addItemToInventory("Raw_Shrimp", 1);
       spawnFloatingText("+1 Raw Shrimp", "🟦#38bdf8", spot.x, spot.y - 28);
       spawnFloatingText("Total Fishing XP: " + state.fishingXp, "🟩#4ade80", spot.x, spot.y - 44);
       saveState();

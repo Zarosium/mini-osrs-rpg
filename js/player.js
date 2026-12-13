@@ -1,3 +1,5 @@
+import { ITEM_PRICES } from "./items.js";
+
 //player
 export const player = {
   hp: 30,
@@ -36,6 +38,19 @@ export function addItemToInventory(itemId, amount = 1) {
       count: amount,
     });
   }
+}
+
+export function getInventoryValue() {
+  let total = 0;
+  for (const slot of player.inventory) {
+    const price = ITEM_PRICES[slot.id] || 0;
+    total = total + price * slot.count;
+  }
+  return total;
+}
+
+export function sellInventoryItems() {
+  player.inventory = player.inventory.filter((slot) => !ITEM_PRICES[slot.id]);
 }
 
 //addItemToInventory("test_item", 1);
