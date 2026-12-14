@@ -3,6 +3,7 @@ import {
   sellLogsBtn,
   buyAxeBtn,
   buyPickaxeBtn,
+  buyFishingRodBtn,
   buyFoodBtn,
   eatFoodBtn,
   canvas,                                               ////////REMEMBER IMPORTS//////////
@@ -45,7 +46,7 @@ import {
   getRangedLevel,
   getMagicLevel,
 } from "./xp.js";
-import { getNextAxe, getNextPickaxe, getNextSword, getNextBow, getNextStaff, } from "./equipment.js";
+import { getNextAxe, getNextPickaxe, getNextSword, getNextBow, getNextStaff, getNextFishingTool, } from "./equipment.js";
 import { isNearShopStall } from "./shop.js";
 import { updatePlayer, updateCombat } from "./combat.js";
 
@@ -132,7 +133,7 @@ sellLogsBtn.addEventListener("click", () => {
   state.gp += payout;
   state.logs = 0;
   state.pendingLogValue = 0;
-  state.ore = 0;
+  state.ore = 0; 
   state.pendingOreValue = 0;
   sellInventoryItems();
   spawnFloatingText(`+${payout} GP`, "#facc15");
@@ -155,6 +156,18 @@ buyPickaxeBtn.addEventListener("click", () => {
 
   state.gp -= nextPickaxe.cost;
   state.pickaxeTier += 1;
+  saveState();
+  updateGameUI();
+});
+
+console.log(state.fishingToolTier, getNextFishingTool());
+buyFishingRodBtn.addEventListener("click", () => {
+  const nextRod = getNextFishingTool();
+  console.log(state.gp, nextRod);
+  if(!nextRod || state.gp < nextRod.cost) return;
+
+  state.gp -= nextRod.cost;
+  state.fishingToolTier += 1;
   saveState();
   updateGameUI();
 });

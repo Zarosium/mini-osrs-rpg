@@ -94,7 +94,7 @@ export const PICKAXES = [
     color: "#34d399",
     image: "images/adamant_pickaxe.png",
   },
-];
+]; 
 
 export function getCurrentPickaxe() {
   return PICKAXES[state.pickaxeTier] || PICKAXES[0];
@@ -118,7 +118,7 @@ export const FISHING_TOOLS = [
     id: "fishing_rod",
     name: "Fishing Rod",
     cost: 100,
-    speedMultiplier: 1.1,
+    speedMultiplier: 0.5,
     xpBonus: 5,
     color: "#a16207",
   },
@@ -340,7 +340,6 @@ export function getCurrentStaff() {
 export function getNextStaff() {
   return STAFFS[state.staffTier + 1] || null;
 }
-
 
 
 

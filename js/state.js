@@ -9,7 +9,7 @@ export const defaultState = {
   ore: 0,
   pendingOreValue: 0,
   gp: 0,
-  axeTier: 0,
+  axeTier: 0, 
   pickaxeTier: 0,
   swordTier: -1,
   bowTier: -1,

@@ -131,7 +131,7 @@ export function loadState() {
 }
 
 // saves game on refresh
-export function saveState() {
+export function saveState() { 
   localStorage.setItem(
     STORAGE_KEY,
     JSON.stringify({

@@ -23,6 +23,7 @@ import {
   getCurrentBow,
   getCurrentStaff,
   getNextStaff,
+  getNextFishingTool,
 } from "./equipment.js";
 
 export const levelDisplay = document.querySelector("#level-display");
@@ -34,6 +35,8 @@ export const gpDisplay = document.querySelector("#gp-display");
 export const sellLogsBtn = document.querySelector("#sell-logs-btn");
 export const axeDisplay = document.querySelector("#axe-display");
 export const buyAxeBtn = document.querySelector("#buy-axe-btn");
+export const buyFishingRodBtn = document.querySelector("#buy-fishing-rod-btn");
+export const fishingRodDisplay = document.querySelector("#fishing-rod-display");
 export const canvas = document.querySelector("#game-canvas");
 export const xpBarFill = document.querySelector("#xp-bar-fill");
 export const xpBarLabel = document.querySelector("#xp-bar-label");
@@ -252,7 +255,7 @@ export function updateGameUI() {
     buyAxeBtn.textContent = `Buy ${nextAxe.name} (${nextAxe.cost} GP)`;
   }
 
-  if (!nextPickaxe) {
+  if (!nextPickaxe) { 
     buyPickaxeBtn.disabled = true;
     buyPickaxeBtn.textContent = `${currentPickaxe.name} (Max Tier)`;
   } else if (state.gp < nextPickaxe.cost) {
@@ -261,6 +264,16 @@ export function updateGameUI() {
   } else {
     buyPickaxeBtn.disabled = false;
     buyPickaxeBtn.textContent = `Buy ${nextPickaxe.name} (${nextPickaxe.cost} GP)`;
+  }
+
+    // fishing rod button text
+  const nextTool = getNextFishingTool();
+  if (!nextTool) {
+    buyFishingRodBtn.disabled = true;
+    buyFishingRodBtn.textContent = "Fishing Rod (Owned)";
+  } else {
+    buyFishingRodBtn.disabled = state.gp < nextTool.cost;
+    buyFishingRodBtn.textContent = `Buy ${nextTool.name} (${nextTool.cost} GP)`;
   }
 
 
